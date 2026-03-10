@@ -1,0 +1,35 @@
+Integration Paragraph
+
+
+This script acts as a preprocessing layer before the voice delivery system. The function generates structured reminder messages using appointment data. In a production environment, each message passes into a TTS API request. The application sends the text message through an HTTP POST request to a speech service such as Google Text to Speech, Amazon Polly, or ElevenLabs. The API returns an audio file generated from the prompt. The system stores this audio file or sends it directly into an outbound call platform. The CRM automation workflow triggers the script after a booking event so each customer receives a scheduled reminder call.
+Debugging Scenario
+Common issue: malformed JSON data.
+If the JSON string uses incorrect formatting, the json.loads function raises an error.
+Example one line fix in code comment
+Fix: ensure all keys and string values use double quotes before calling json.loads()
+Section 3. Automation Workflow and Tool Integration
+Basic Flowchart Steps
+
+
+Booking Confirmation in CRM
+ ↓
+ Export booking data
+ ↓
+ Convert booking data to JSON
+ ↓
+ Generate voice prompt using template
+ ↓
+ Send prompt to TTS API
+ ↓
+ Voice call sent to customer
+ ↓
+ Log result in CRM system
+Description, About 250 Words
+
+
+The workflow begins with a booking confirmation event inside the CRM system. When a customer schedules an appointment, the CRM records the customer name, phone number, date, and time. This event triggers the automation workflow.
+The next step converts the booking data into JSON format. JSON provides a structured format which automation systems process easily. The JSON object contains the appointment details required for message generation.
+The workflow then passes the data to a prompt generation module. This module inserts the customer details into a predefined voice prompt template. The template ensures consistent wording and tone across all reminder messages.
+The generated prompt moves into the TTS integration stage. The system sends the prompt through an API request to a speech synthesis service. The TTS service converts the text message into an audio file using a natural voice model. The application then delivers the audio through an outbound calling service or voice bot platform.
+After the call attempt finishes, the system logs the outcome in the CRM database. The log includes delivery status such as answered call, missed call, or voicemail. This record supports reporting and operational monitoring.
+Fallback logic handles failed calls. If the customer does not answer, the system schedules another call attempt after a delay. After repeated failure, the workflow sends an SMS reminder containing the appointment details. The CRM records each retry attempt and final communication outcome.
